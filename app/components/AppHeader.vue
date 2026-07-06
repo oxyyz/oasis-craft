@@ -19,7 +19,7 @@ const navLinks = computed(() => [
 
 function isActive(path: string) {
   if (path === "/") return route.path === "/";
-  return route.path.startsWith(path.split("?")[0]);
+  return route.path.startsWith(path.replace(/\?.*$/, ""));
 }
 </script>
 
@@ -31,27 +31,7 @@ function isActive(path: string) {
       class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-6"
     >
       <!-- Logo -->
-      <NuxtLink to="/" class="flex items-center gap-2 flex-shrink-0">
-        <div
-          class="w-8 h-8 rounded-lg bg-terracotta flex items-center justify-center"
-        >
-          <svg
-            class="w-5 h-5 text-white"
-            fill="currentColor"
-            viewBox="0 0 20 20"
-          >
-            <path
-              d="M10 2a8 8 0 100 16A8 8 0 0010 2zm0 14a6 6 0 110-12 6 6 0 010 12zm0-10a4 4 0 100 8 4 4 0 000-8zm0 6a2 2 0 110-4 2 2 0 010 4z"
-            />
-          </svg>
-        </div>
-        <div class="leading-tight">
-          <p class="font-display font-bold text-sm text-gray-900">
-            Oasis Craft
-          </p>
-          <p class="text-xs text-oasis-muted">オアシスクラフト</p>
-        </div>
-      </NuxtLink>
+      <AppLogo />
 
       <!-- Nav links -->
       <ul class="hidden md:flex items-center gap-1">

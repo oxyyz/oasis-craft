@@ -8,22 +8,7 @@ const lang = useLangStore();
     <div class="max-w-7xl mx-auto px-4 py-16 grid md:grid-cols-4 gap-10">
       <!-- Brand -->
       <div class="md:col-span-2">
-        <div class="flex items-center gap-2 mb-4">
-          <div
-            class="w-8 h-8 rounded-lg bg-terracotta flex items-center justify-center"
-          >
-            <svg
-              class="w-5 h-5 text-white"
-              fill="currentColor"
-              viewBox="0 0 20 20"
-            >
-              <path
-                d="M10 2a8 8 0 100 16A8 8 0 0010 2zm0 14a6 6 0 110-12 6 6 0 010 12zm0-10a4 4 0 100 8 4 4 0 000-8zm0 6a2 2 0 110-4 2 2 0 010 4z"
-              />
-            </svg>
-          </div>
-          <span class="font-display font-bold text-white">Oasis Craft</span>
-        </div>
+        <AppLogo dark class="mb-4" />
         <p class="text-sm leading-relaxed text-gray-400 max-w-xs">
           ウズベキスタンの職人たちが一つひとつ手作りした、本物の手仕事を日本へお届けします。
         </p>
