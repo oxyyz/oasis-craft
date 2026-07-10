@@ -20,7 +20,7 @@ const tabs: { key: AccountTab; ja: string; en: string }[] = [
 const emailNotif = ref(true)
 const orderNotif = ref(true)
 
-useHead({ title: lang.isJa ? 'マイアカウント | Oasis Craft' : 'My Account | Oasis Craft' })
+useHead({ title: lang.isJa ? 'マイアカウント | Samarkand Market' : 'My Account | Samarkand Market' })
 </script>
 
 <template>

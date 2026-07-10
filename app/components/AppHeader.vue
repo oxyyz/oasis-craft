@@ -15,6 +15,7 @@ const navLinks = computed(() => [
   { path: "/products?cat=categories", ja: "カテゴリー", en: "Categories" },
   { path: "/products?cat=ギフトセット", ja: "ギフトセット", en: "Gift Sets" },
   { path: "/#story", ja: "私たちについて", en: "About" },
+  { path: "/#contact", ja: "お問い合わせ", en: "Contact" },
 ]);
 
 function isActive(path: string) {

@@ -16,7 +16,7 @@ const categories = [
 
 const giftSets = PRODUCTS.filter(p => p.category === 'ギフトセット')
 
-useHead({ title: 'Oasis Craft — ウズベキスタンの手仕事を、暮らしのそばに' })
+useHead({ title: 'Samarkand Market — ウズベキスタンの手仕事を、暮らしのそばに' })
 </script>
 
 <template>
@@ -188,6 +188,43 @@ useHead({ title: 'Oasis Craft — ウズベキスタンの手仕事を、暮ら�
         </div>
         <p class="font-display font-bold text-gray-900">{{ lang.isJa ? badge.ja : badge.en }}</p>
         <p class="text-sm text-gray-500">{{ lang.isJa ? badge.subja : badge.suben }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ────────────────────────────────────────── -->
+  <section id="contact" class="max-w-7xl mx-auto px-4 py-20">
+    <div class="text-center mb-10">
+      <p class="section-eyebrow mb-2">{{ lang.isJa ? 'お問い合わせ' : 'Contact' }}</p>
+      <h2 class="section-title">{{ lang.isJa ? '店舗情報' : 'Get in Touch' }}</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+      <div class="card p-6 flex items-start gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-terracotta/10 flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6 text-terracotta" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.5-7.5 11.25-7.5 11.25S4.5 18 4.5 10.5a7.5 7.5 0 1115 0z" />
+          </svg>
+        </div>
+        <div>
+          <p class="font-display font-bold text-gray-900 mb-1">{{ lang.isJa ? '住所' : 'Address' }}</p>
+          <p class="text-sm text-gray-500 leading-relaxed">
+            {{ lang.isJa ? '〒169-0075 東京都新宿区高田馬場3-5-5, 3F' : '3-5-5 Takadanobaba, Shinjuku, Tokyo 169-0075, Japan' }}
+          </p>
+        </div>
+      </div>
+      <div class="card p-6 flex items-start gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-terracotta/10 flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6 text-terracotta" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106a1.125 1.125 0 00-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+          </svg>
+        </div>
+        <div>
+          <p class="font-display font-bold text-gray-900 mb-1">{{ lang.isJa ? '電話番号' : 'Phone' }}</p>
+          <p class="text-sm text-gray-500">
+            <a href="tel:0369089922" class="hover:text-terracotta transition-colors">036-908-99-22</a>
+          </p>
+        </div>
       </div>
     </div>
   </section>

@@ -12,8 +12,14 @@ const lang = useLangStore();
         <p class="text-sm leading-relaxed text-gray-400 max-w-xs">
           ウズベキスタンの職人たちが一つひとつ手作りした、本物の手仕事を日本へお届けします。
         </p>
+        <p class="text-sm text-gray-400 mt-5">
+          {{ lang.isJa ? '〒169-0075 東京都新宿区高田馬場3-5-5, 3F' : '3-5-5 Takadanobaba, Shinjuku, Tokyo 169-0075, Japan' }}
+        </p>
+        <p class="text-sm text-gray-400 mt-1.5">
+          <a href="tel:0369089922" class="hover:text-white transition-colors">036-908-99-22</a>
+        </p>
         <p class="text-xs text-gray-500 mt-6">
-          © 2025 Oasis Craft. All rights reserved.
+          © 2025 Samarkand Market. All rights reserved.
         </p>
       </div>
 
@@ -75,9 +81,9 @@ const lang = useLangStore();
             }}</a>
           </li>
           <li>
-            <a href="#" class="hover:text-white transition-colors">{{
+            <NuxtLink to="/#contact" class="hover:text-white transition-colors">{{
               lang.isJa ? "お問い合わせ" : "Contact"
-            }}</a>
+            }}</NuxtLink>
           </li>
         </ul>
       </div>

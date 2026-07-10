@@ -45,7 +45,7 @@ const filtered = computed(() => {
   return list
 })
 
-useHead({ title: lang.isJa ? '商品一覧 | Oasis Craft' : 'Products | Oasis Craft' })
+useHead({ title: lang.isJa ? '商品一覧 | Samarkand Market' : 'Products | Samarkand Market' })
 </script>
 
 <template>

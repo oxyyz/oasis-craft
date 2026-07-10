@@ -35,8 +35,8 @@ if (!product.value) {
 
 useHead(() => ({
   title: product.value
-    ? `${lang.isJa ? product.value.ja : product.value.en} | Oasis Craft`
-    : 'Oasis Craft',
+    ? `${lang.isJa ? product.value.ja : product.value.en} | Samarkand Market`
+    : 'Samarkand Market',
 }))
 </script>
 

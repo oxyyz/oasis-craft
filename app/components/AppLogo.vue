@@ -8,7 +8,7 @@ withDefaults(defineProps<{ dark?: boolean }>(), {
   <NuxtLink
     to="/"
     class="flex items-center gap-2 flex-shrink-0"
-    aria-label="Samarkand Terrace home"
+    aria-label="Samarkand Market home"
   >
     <div class="size-10">
       <svg
@@ -43,7 +43,7 @@ withDefaults(defineProps<{ dark?: boolean }>(), {
         class="font-display font-bold text-sm"
         :class="dark ? 'text-white' : 'text-gray-900'"
       >
-        Samarkand Terrace
+        Samarkand Market
       </p>
       <p class="text-xs" :class="dark ? 'text-gray-400' : 'text-oasis-muted'">
         サマルカンドの彩り
