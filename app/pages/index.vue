@@ -16,6 +16,13 @@ const categories = [
 
 const giftSets = PRODUCTS.filter(p => p.category === 'ギフトセット')
 
+const mapEmbedUrl = computed(() =>
+  `https://www.google.com/maps?ll=35.7126,139.7038&z=16&hl=${lang.isJa ? 'ja' : 'en'}&output=embed`
+)
+const openMapsUrl = computed(() =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('東京都新宿区高田馬場3-5-5')}`
+)
+
 useHead({ title: 'Samarkand Market — ウズベキスタンの手仕事を、暮らしのそばに' })
 </script>
 
@@ -193,37 +200,85 @@ useHead({ title: 'Samarkand Market — ウズベキスタンの手仕事を、�
   </section>
 
   <!-- ── Contact ────────────────────────────────────────── -->
-  <section id="contact" class="max-w-7xl mx-auto px-4 py-20">
-    <div class="text-center mb-10">
-      <p class="section-eyebrow mb-2">{{ lang.isJa ? 'お問い合わせ' : 'Contact' }}</p>
-      <h2 class="section-title">{{ lang.isJa ? '店舗情報' : 'Get in Touch' }}</h2>
-    </div>
-    <div class="grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
-      <div class="card p-6 flex items-start gap-4">
-        <div class="w-12 h-12 rounded-2xl bg-terracotta/10 flex items-center justify-center flex-shrink-0">
-          <svg class="w-6 h-6 text-terracotta" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.5-7.5 11.25-7.5 11.25S4.5 18 4.5 10.5a7.5 7.5 0 1115 0z" />
-          </svg>
-        </div>
-        <div>
-          <p class="font-display font-bold text-gray-900 mb-1">{{ lang.isJa ? '住所' : 'Address' }}</p>
-          <p class="text-sm text-gray-500 leading-relaxed">
-            {{ lang.isJa ? '〒169-0075 東京都新宿区高田馬場3-5-5, 3F' : '3-5-5 Takadanobaba, Shinjuku, Tokyo 169-0075, Japan' }}
-          </p>
-        </div>
+  <section id="contact" class="py-20">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-10">
+        <p class="section-eyebrow mb-2">{{ lang.isJa ? 'お問い合わせ' : 'Contact' }}</p>
+        <h2 class="section-title">{{ lang.isJa ? '店舗情報' : 'Get in Touch' }}</h2>
       </div>
-      <div class="card p-6 flex items-start gap-4">
-        <div class="w-12 h-12 rounded-2xl bg-terracotta/10 flex items-center justify-center flex-shrink-0">
-          <svg class="w-6 h-6 text-terracotta" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106a1.125 1.125 0 00-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
-          </svg>
+      <div class="card overflow-hidden md:flex">
+        <div class="md:w-2/5 relative h-64 md:h-auto" style="background:#e8d8c4">
+          <iframe
+            :src="mapEmbedUrl"
+            class="absolute inset-0 w-full h-full border-0 pointer-events-none grayscale-[15%] contrast-[1.05] saturate-[0.85]"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            :title="lang.isJa ? '店舗の地図' : 'Store location map'"
+          />
+
+          <a
+            :href="openMapsUrl"
+            target="_blank"
+            rel="noopener"
+            class="absolute top-3 left-3 z-10 flex items-center gap-1.5 bg-white/95 backdrop-blur-sm text-gray-700 text-xs font-medium px-3 py-1.5 rounded-full shadow-md hover:text-terracotta transition-colors"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>
+            {{ lang.isJa ? 'マップで開く' : 'Open in Maps' }}
+          </a>
+
+          <div class="absolute inset-0 pointer-events-none">
+            <!-- Ground signal at the exact location -->
+            <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5">
+              <span class="absolute inset-0 rounded-full bg-terracotta/50 animate-ping"></span>
+              <span class="absolute inset-0 m-auto w-1.5 h-1.5 rounded-full bg-terracotta/80"></span>
+            </span>
+
+            <!-- Pin, tip anchored to the ground signal -->
+            <div class="absolute left-1/2 top-1/2" style="transform: translate(-50%, calc(-100% - 3px))">
+              <svg class="w-11 h-11 text-terracotta drop-shadow-md" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742z"
+                />
+                <!-- Ring motif echoing the ceramics silhouette used across the site -->
+                <circle cx="12" cy="10.4" r="3.1" fill="none" stroke="white" stroke-width="1.4" />
+                <circle cx="12" cy="10.4" r="0.9" fill="white" />
+              </svg>
+              <div class="w-3 h-1 mx-auto rounded-full bg-black/20 blur-[1.5px] -mt-1"></div>
+            </div>
+          </div>
         </div>
-        <div>
-          <p class="font-display font-bold text-gray-900 mb-1">{{ lang.isJa ? '電話番号' : 'Phone' }}</p>
-          <p class="text-sm text-gray-500">
-            <a href="tel:0369089922" class="hover:text-terracotta transition-colors">036-908-99-22</a>
-          </p>
+        <div class="flex-1 p-8 md:p-10 divide-y divide-oasis-border">
+          <div class="flex items-start gap-4 pb-6">
+            <div class="w-11 h-11 rounded-full bg-terracotta/10 flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-terracotta" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.5-7.5 11.25-7.5 11.25S4.5 18 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-display font-bold text-gray-900 mb-1">{{ lang.isJa ? '住所' : 'Address' }}</p>
+              <p class="text-sm text-gray-500 leading-relaxed">
+                {{ lang.isJa ? '〒169-0075 東京都新宿区高田馬場3-5-5, 3F' : '3-5-5 Takadanobaba, Shinjuku, Tokyo 169-0075, Japan' }}
+              </p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 pt-6">
+            <div class="w-11 h-11 rounded-full bg-terracotta/10 flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-terracotta" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106a1.125 1.125 0 00-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-display font-bold text-gray-900 mb-1">{{ lang.isJa ? '電話番号' : 'Phone' }}</p>
+              <p class="text-sm text-gray-500">
+                <a href="tel:0369089922" class="hover:text-terracotta transition-colors">036-908-99-22</a>
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
